@@ -177,8 +177,29 @@ a {
     color: var(--color-text-light);
   }
 
-  .section-dark h2, .section-dark h3, .section-dark h4 {
-    color: white;
+  /* Force white text on ALL dark backgrounds */
+  .section-dark h1, .section-dark h2, .section-dark h3, .section-dark h4, .section-dark h5, .section-dark h6,
+  .bg-dark h1, .bg-dark h2, .bg-dark h3, .bg-dark h4, .bg-dark h5, .bg-dark h6 {
+    color: white !important;
+  }
+
+  .section-dark p, .section-dark span, .section-dark a, .section-dark li, .section-dark blockquote,
+  .bg-dark p, .bg-dark span, .bg-dark a, .bg-dark li, .bg-dark blockquote {
+    color: #d1d5db;
+  }
+
+  .section-dark .gold-text, .bg-dark .gold-text,
+  .section-dark .text-gold, .bg-dark .text-gold {
+    color: var(--color-gold) !important;
+  }
+
+  .section-dark .section-label, .bg-dark .section-label,
+  .section-dark .text-gold, .bg-dark .text-gold {
+    color: var(--color-gold) !important;
+  }
+
+  .section-dark .btn-primary, .bg-dark .btn-primary {
+    color: white !important;
   }
 
   .card {
