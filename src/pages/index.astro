@@ -34,18 +34,18 @@ const popularCities = [
   description="Professional construction services in Los Angeles and surrounding cities. Residential, commercial building, and remodeling by Bob The Constructor. Get your free quote today."
 >
   <Hero
-    title='Los Angeles&apos; Trusted <span class="gradient-text">Construction Experts</span>'
+    title='Los Angeles&apos; Trusted <span class="gold-text">Construction Experts</span>'
     subtitle="From dream homes to commercial builds, we deliver exceptional construction services across the greater Los Angeles area. Quality craftsmanship, on-time delivery, and transparent pricing."
     ctaText="Get Free Quote"
     ctaLink="/contact"
   />
 
-  <section class="section-darker py-20">
+  <section class="section-cream py-20">
     <div class="container">
       <div class="text-center mb-14">
-        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">What We Do</p>
+        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">What We Do</p>
         <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Our Construction Services</h2>
-        <div class="industrial-line mx-auto"></div>
+        <div class="gold-line mx-auto"></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <ServiceCard title="Residential Construction" description="Custom home building, room additions, and residential projects. We bring your dream home to life with quality materials and expert craftsmanship." icon="&#127968;" link="/services/residential" />
@@ -58,9 +58,9 @@ const popularCities = [
   <section class="py-20">
     <div class="container">
       <div class="text-center mb-14">
-        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Why Us</p>
+        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Why Us</p>
         <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Why Choose Bob The Constructor</h2>
-        <div class="industrial-line mx-auto"></div>
+        <div class="gold-line mx-auto"></div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="card text-center">
@@ -87,17 +87,17 @@ const popularCities = [
     </div>
   </section>
 
-  <section class="section-darker py-20">
+  <section class="section-cream py-20">
     <div class="container">
       <div class="text-center mb-14">
-        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Service Areas</p>
+        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Service Areas</p>
         <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Cities We Serve in Los Angeles</h2>
         <p class="text-text-muted max-w-2xl mx-auto">We provide professional construction services across 80+ cities in the greater Los Angeles metropolitan area.</p>
-        <div class="industrial-line mx-auto mt-4"></div>
+        <div class="gold-line mx-auto mt-4"></div>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {popularCities.map(city => (
-          <a href={`/cities/${city.slug}`} class="block p-4 rounded-lg bg-dark-lighter border border-primary/10 text-center hover:border-primary/30 hover:bg-surface transition text-sm font-medium text-text-muted hover:text-primary">
+          <a href={`/cities/${city.slug}`} class="block p-4 rounded-lg bg-cream border border-gray-200 text-center hover:border-gold/30 hover:bg-light-warm transition text-sm font-medium text-text-muted hover:text-gold">
             {city.name}
           </a>
         ))}
@@ -111,9 +111,9 @@ const popularCities = [
   <section class="py-20">
     <div class="container">
       <div class="text-center mb-14">
-        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Testimonials</p>
+        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Testimonials</p>
         <h2 class="text-3xl md:text-4xl font-extrabold mb-4">What Our Clients Say</h2>
-        <div class="industrial-line mx-auto"></div>
+        <div class="gold-line mx-auto"></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <TestimonialCard quote="Bob The Constructor transformed our outdated kitchen into a modern masterpiece. The team was professional, clean, and finished ahead of schedule." author="Maria Rodriguez" city="Pasadena" rating={5} />

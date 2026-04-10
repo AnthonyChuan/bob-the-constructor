@@ -2,88 +2,78 @@
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-dark/95 backdrop-blur-md border-b border-primary/10">
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
   <div class="container flex items-center justify-between h-20">
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 text-xl font-extrabold tracking-tight">
-      <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent">
-        <svg class="w-6 h-6 text-dark" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M13.783 2.003a1 1 0 0 1 .96.217l7 6a1 1 0 0 1 .257.983V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.203a1 1 0 0 1 .257-.983l7-6a1 1 0 0 1 1.526.783zM4 10v10h16V10l-6-5.143V8a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V4.857L4 10z"/>
-        </svg>
-      </span>
-      <span class="text-text">Bob <span class="gradient-text">The Constructor</span></span>
+    <a href="/" class="flex items-center gap-3">
+      <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="8" fill="#1a1a1a"/>
+        <path d="M32 14L14 28v22h14V36h8v14h14V28L32 14z" fill="#b89a3d"/>
+        <path d="M32 14L14 28h36L32 14z" fill="#d4b960"/>
+      </svg>
+      <div>
+        <span class="text-lg font-bold tracking-tight text-dark" style="font-family: var(--font-heading);">Bob The Constructor</span>
+      </div>
     </a>
 
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
-      <a href="/" class={`text-sm font-semibold transition hover:text-primary ${currentPath === '/' ? 'text-primary' : 'text-text-muted'}`}>Home</a>
+      <a href="/" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath === '/' ? 'text-gold' : 'text-charcoal'}`}>Home</a>
 
       <div class="relative group">
-        <button class={`text-sm font-semibold transition hover:text-primary flex items-center gap-1 ${currentPath.startsWith('/services') ? 'text-primary' : 'text-text-muted'}`}>
+        <button class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold flex items-center gap-1 ${currentPath.startsWith('/services') ? 'text-gold' : 'text-charcoal'}`}>
           Services
-          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
           </svg>
         </button>
-        <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-          <div class="bg-dark-lighter border border-primary/10 rounded-xl p-2 min-w-56 shadow-2xl">
-            <a href="/services/residential-construction" class="block px-4 py-2.5 text-sm text-text-muted hover:text-primary hover:bg-dark rounded-lg transition">Residential Construction</a>
-            <a href="/services/commercial-construction" class="block px-4 py-2.5 text-sm text-text-muted hover:text-primary hover:bg-dark rounded-lg transition">Commercial Construction</a>
-            <a href="/services/remodeling" class="block px-4 py-2.5 text-sm text-text-muted hover:text-primary hover:bg-dark rounded-lg transition">Remodeling</a>
+        <div class="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+          <div class="bg-white border border-gray-100 p-2 min-w-52 shadow-xl">
+            <a href="/services" class="block px-4 py-2.5 text-sm text-charcoal hover:text-gold hover:bg-cream transition">All Services</a>
+            <a href="/services/residential" class="block px-4 py-2.5 text-sm text-charcoal hover:text-gold hover:bg-cream transition">Residential Construction</a>
+            <a href="/services/commercial" class="block px-4 py-2.5 text-sm text-charcoal hover:text-gold hover:bg-cream transition">Commercial Construction</a>
+            <a href="/services/remodeling" class="block px-4 py-2.5 text-sm text-charcoal hover:text-gold hover:bg-cream transition">Remodeling</a>
           </div>
         </div>
       </div>
 
-      <a href="/cities" class={`text-sm font-semibold transition hover:text-primary ${currentPath.startsWith('/cities') ? 'text-primary' : 'text-text-muted'}`}>Cities</a>
-      <a href="/about" class={`text-sm font-semibold transition hover:text-primary ${currentPath === '/about' ? 'text-primary' : 'text-text-muted'}`}>About</a>
-      <a href="/contact" class={`text-sm font-semibold transition hover:text-primary ${currentPath === '/contact' ? 'text-primary' : 'text-text-muted'}`}>Contact</a>
+      <a href="/cities" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath.startsWith('/cities') ? 'text-gold' : 'text-charcoal'}`}>Cities</a>
+      <a href="/about" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath === '/about' ? 'text-gold' : 'text-charcoal'}`}>About</a>
+      <a href="/contact" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath === '/contact' ? 'text-gold' : 'text-charcoal'}`}>Contact</a>
     </nav>
 
     <!-- CTA + Mobile Toggle -->
     <div class="flex items-center gap-4">
-      <a href="/contact" class="hidden sm:inline-flex btn-primary text-sm !py-2.5 !px-5">
-        Get Free Quote
+      <a href="/contact" class="hidden sm:inline-flex btn-primary text-xs !py-2.5 !px-6">
+        Free Quote
       </a>
       <button id="mobile-toggle" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu" aria-expanded="false">
-        <span class="block w-6 h-0.5 bg-text transition-all duration-300" id="bar1"></span>
-        <span class="block w-6 h-0.5 bg-text transition-all duration-300" id="bar2"></span>
-        <span class="block w-6 h-0.5 bg-text transition-all duration-300" id="bar3"></span>
+        <span class="block w-6 h-0.5 bg-dark transition-all duration-300" id="bar1"></span>
+        <span class="block w-6 h-0.5 bg-dark transition-all duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 bg-dark transition-all duration-300" id="bar3"></span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Menu -->
-  <div id="mobile-menu" class="lg:hidden hidden bg-dark-light border-t border-primary/10">
+  <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100">
     <nav class="container py-6 flex flex-col gap-1">
-      <a href="/" class="px-4 py-3 text-lg font-semibold text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">Home</a>
-
-      <!-- Mobile Services Dropdown -->
-      <div>
-        <button id="mobile-services-toggle" class="w-full flex items-center justify-between px-4 py-3 text-lg font-semibold text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">
-          Services
-          <svg id="mobile-services-arrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div id="mobile-services-submenu" class="hidden pl-4 space-y-1 mt-1">
-          <a href="/services/residential-construction" class="block px-4 py-2.5 text-base text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">Residential Construction</a>
-          <a href="/services/commercial-construction" class="block px-4 py-2.5 text-base text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">Commercial Construction</a>
-          <a href="/services/remodeling" class="block px-4 py-2.5 text-base text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">Remodeling</a>
-        </div>
-      </div>
-
-      <a href="/cities" class="px-4 py-3 text-lg font-semibold text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">Cities</a>
-      <a href="/about" class="px-4 py-3 text-lg font-semibold text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">About</a>
-      <a href="/contact" class="px-4 py-3 text-lg font-semibold text-text-muted hover:text-primary hover:bg-dark-lighter rounded-lg transition">Contact</a>
-
-      <div class="pt-3 mt-2 border-t border-primary/10">
-        <a href="/contact" class="btn-primary text-center w-full justify-center">Get Free Quote</a>
+      <a href="/" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">Home</a>
+      <a href="/services" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">Services</a>
+      <a href="/services/residential" class="px-4 py-2.5 text-sm text-text-muted hover:text-gold transition pl-8">Residential</a>
+      <a href="/services/commercial" class="px-4 py-2.5 text-sm text-text-muted hover:text-gold transition pl-8">Commercial</a>
+      <a href="/services/remodeling" class="px-4 py-2.5 text-sm text-text-muted hover:text-gold transition pl-8">Remodeling</a>
+      <a href="/cities" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">Cities</a>
+      <a href="/about" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">About</a>
+      <a href="/contact" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">Contact</a>
+      <div class="pt-4 mt-2 border-t border-gray-100">
+        <a href="/contact" class="btn-primary text-center w-full justify-center">Free Quote</a>
       </div>
     </nav>
   </div>
 </header>
 
-<!-- Spacer for fixed header -->
+<!-- Spacer -->
 <div class="h-20"></div>
 
 <script>
@@ -105,17 +95,6 @@ const currentPath = Astro.url.pathname;
       bar3?.classList.toggle('-translate-y-2');
     });
 
-    // Mobile services dropdown
-    const servicesToggle = document.getElementById('mobile-services-toggle');
-    const servicesSubmenu = document.getElementById('mobile-services-submenu');
-    const servicesArrow = document.getElementById('mobile-services-arrow');
-
-    servicesToggle?.addEventListener('click', () => {
-      servicesSubmenu?.classList.toggle('hidden');
-      servicesArrow?.classList.toggle('rotate-180');
-    });
-
-    // Close mobile menu on link click
     menu?.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         menu.classList.add('hidden');

@@ -10,11 +10,10 @@ interface Props {
   description: string;
   canonicalURL?: string;
   ogImage?: string;
-  ogType?: string;
   cityName?: string;
 }
 
-const { title, description, canonicalURL, ogImage, ogType, cityName } = Astro.props;
+const { title, description, canonicalURL, ogImage, cityName } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -22,20 +21,13 @@ const { title, description, canonicalURL, ogImage, ogType, cityName } = Astro.pr
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <SEO
-      title={title}
-      description={description}
-      canonicalURL={canonicalURL}
-      ogImage={ogImage}
-      ogType={ogType}
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <SEO title={title} description={description} canonicalURL={canonicalURL} ogImage={ogImage} />
     <LocalBusinessSchema cityName={cityName} />
   </head>
-  <body class="min-h-screen flex flex-col bg-dark text-text">
+  <body class="min-h-screen flex flex-col">
     <Header />
     <main class="flex-grow">
       <slot />
