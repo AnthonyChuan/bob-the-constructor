@@ -1,0 +1,96 @@
+---
+interface Props {
+  cityName?: string;
+  pageUrl?: string;
+}
+
+const {
+  cityName = 'Los Angeles',
+  pageUrl = Astro.url.href,
+} = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'GeneralContractor'],
+  name: `Bob The Constructor${cityName !== 'Los Angeles' ? ` - ${cityName}` : ''}`,
+  description: `Professional general construction services in ${cityName}, California. Residential, commercial construction, remodeling, and renovations.`,
+  url: pageUrl,
+  telephone: '90925157211',
+  email: 'bobtheconstructor@gmail.com',
+  areaServed: {
+    '@type': 'City',
+    name: cityName,
+    containedInPlace: {
+      '@type': 'State',
+      name: 'California',
+    },
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: cityName,
+    addressRegion: 'CA',
+    addressCountry: 'US',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 34.0522,
+    longitude: -118.2437,
+  },
+  serviceArea: {
+    '@type': 'GeoCircle',
+    geoMidpoint: {
+      '@type': 'GeoCoordinates',
+      latitude: 34.0522,
+      longitude: -118.2437,
+    },
+    geoRadius: '50',
+  },
+  priceRange: '$$',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '07:00',
+      closes: '18:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Saturday',
+      opens: '08:00',
+      closes: '14:00',
+    },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Construction Services',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Residential Construction',
+          description: `Custom home building and residential construction services in ${cityName}.`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Commercial Construction',
+          description: `Commercial building and tenant improvement services in ${cityName}.`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Remodeling & Renovation',
+          description: `Home and office remodeling and renovation services in ${cityName}.`,
+        },
+      },
+    ],
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

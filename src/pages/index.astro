@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CTA from '../components/CTA.astro';
+
+const popularCities = [
+  { name: 'Los Angeles', slug: 'los-angeles' },
+  { name: 'Long Beach', slug: 'long-beach' },
+  { name: 'Santa Monica', slug: 'santa-monica' },
+  { name: 'Pasadena', slug: 'pasadena' },
+  { name: 'Glendale', slug: 'glendale' },
+  { name: 'Burbank', slug: 'burbank' },
+  { name: 'Beverly Hills', slug: 'beverly-hills' },
+  { name: 'Torrance', slug: 'torrance' },
+  { name: 'Santa Clarita', slug: 'santa-clarita' },
+  { name: 'West Hollywood', slug: 'west-hollywood' },
+  { name: 'Culver City', slug: 'culver-city' },
+  { name: 'Malibu', slug: 'malibu' },
+  { name: 'Inglewood', slug: 'inglewood' },
+  { name: 'Downey', slug: 'downey' },
+  { name: 'Pomona', slug: 'pomona' },
+  { name: 'El Monte', slug: 'el-monte' },
+  { name: 'Compton', slug: 'compton' },
+  { name: 'Whittier', slug: 'whittier' },
+  { name: 'Arcadia', slug: 'arcadia' },
+  { name: 'Redondo Beach', slug: 'redondo-beach' },
+];
+---
+
+<BaseLayout
+  title="Bob The Constructor | Construction Services in Los Angeles, CA"
+  description="Professional construction services in Los Angeles and surrounding cities. Residential, commercial building, and remodeling by Bob The Constructor. Get your free quote today."
+>
+  <Hero
+    title='Los Angeles&apos; Trusted <span class="gradient-text">Construction Experts</span>'
+    subtitle="From dream homes to commercial builds, we deliver exceptional construction services across the greater Los Angeles area. Quality craftsmanship, on-time delivery, and transparent pricing."
+    ctaText="Get Free Quote"
+    ctaLink="/contact"
+  />
+
+  <section class="section-darker py-20">
+    <div class="container">
+      <div class="text-center mb-14">
+        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">What We Do</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Our Construction Services</h2>
+        <div class="industrial-line mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <ServiceCard title="Residential Construction" description="Custom home building, room additions, and residential projects. We bring your dream home to life with quality materials and expert craftsmanship." icon="&#127968;" link="/services/residential" />
+        <ServiceCard title="Commercial Construction" description="Office buildings, retail spaces, restaurants, and warehouses. Professional commercial construction with project management excellence." icon="&#127970;" link="/services/commercial" />
+        <ServiceCard title="Remodeling & Renovation" description="Kitchen remodels, bathroom upgrades, whole-home renovations. Transform your existing space into something extraordinary." icon="&#128296;" link="/services/remodeling" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container">
+      <div class="text-center mb-14">
+        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Why Us</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Why Choose Bob The Constructor</h2>
+        <div class="industrial-line mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="card text-center">
+          <div class="text-4xl mb-4">&#128119;</div>
+          <h3 class="text-lg font-bold mb-2">Expert Team</h3>
+          <p class="text-text-muted text-sm">Skilled professionals with years of experience in residential and commercial construction across LA.</p>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl mb-4">&#127959;</div>
+          <h3 class="text-lg font-bold mb-2">Quality Materials</h3>
+          <p class="text-text-muted text-sm">We use only premium, code-compliant materials to ensure your project stands the test of time.</p>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl mb-4">&#9201;</div>
+          <h3 class="text-lg font-bold mb-2">On-Time Delivery</h3>
+          <p class="text-text-muted text-sm">We respect your timeline and budget. Clear milestones and transparent communication throughout.</p>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl mb-4">&#128176;</div>
+          <h3 class="text-lg font-bold mb-2">Free Estimates</h3>
+          <p class="text-text-muted text-sm">Get a detailed, no-obligation quote for your project. Honest pricing with no hidden fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-darker py-20">
+    <div class="container">
+      <div class="text-center mb-14">
+        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Service Areas</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Cities We Serve in Los Angeles</h2>
+        <p class="text-text-muted max-w-2xl mx-auto">We provide professional construction services across 80+ cities in the greater Los Angeles metropolitan area.</p>
+        <div class="industrial-line mx-auto mt-4"></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {popularCities.map(city => (
+          <a href={`/cities/${city.slug}`} class="block p-4 rounded-lg bg-dark-lighter border border-primary/10 text-center hover:border-primary/30 hover:bg-surface transition text-sm font-medium text-text-muted hover:text-primary">
+            {city.name}
+          </a>
+        ))}
+      </div>
+      <div class="text-center mt-8">
+        <a href="/cities/los-angeles" class="btn-outline">View All Service Areas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container">
+      <div class="text-center mb-14">
+        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Testimonials</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">What Our Clients Say</h2>
+        <div class="industrial-line mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <TestimonialCard quote="Bob The Constructor transformed our outdated kitchen into a modern masterpiece. The team was professional, clean, and finished ahead of schedule." author="Maria Rodriguez" city="Pasadena" rating={5} />
+        <TestimonialCard quote="We hired them for our office buildout in downtown LA. They managed every detail from permits to final walkthrough. Outstanding work." author="James Chen" city="Los Angeles" rating={5} />
+        <TestimonialCard quote="The whole-home renovation was incredible. They stayed on budget and communicated every step of the way." author="Sarah Thompson" city="Santa Monica" rating={5} />
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Ready to Build? Get Your Free Quote Today" subtitle="Whether you need a new home, office renovation, or commercial buildout, contact us for a free, no-obligation estimate." buttonText="Get Free Quote" buttonLink="/contact" />
+</BaseLayout>

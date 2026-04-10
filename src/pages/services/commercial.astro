@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTA from '../../components/CTA.astro';
+---
+
+<BaseLayout
+  title="Commercial Construction Services | Bob The Constructor - Los Angeles"
+  description="Professional commercial construction in Los Angeles. Office buildouts, retail spaces, restaurants, and warehouses. Expert project management by Bob The Constructor."
+>
+  <Hero
+    title='Commercial <span class="gradient-text">Construction Services</span>'
+    subtitle="Professional commercial construction for businesses across Los Angeles. From office buildouts to retail spaces, we deliver projects on time and on budget."
+  />
+
+  <section class="py-20">
+    <div class="container">
+      <div class="max-w-4xl mx-auto text-center mb-16">
+        <h2 class="text-3xl font-extrabold mb-6">Commercial Building Expertise in LA</h2>
+        <p class="text-text-muted text-lg leading-relaxed">Bob The Constructor brings professional project management and construction expertise to every commercial project. We understand that time is money in business, and we deliver quality results within your timeline and budget.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <div class="card">
+          <h3 class="text-xl font-bold mb-3 text-primary">Office Buildouts</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Create productive workspaces with custom office construction. Open floor plans, private offices, conference rooms, and modern amenities tailored to your business needs.</p>
+        </div>
+        <div class="card">
+          <h3 class="text-xl font-bold mb-3 text-primary">Retail Spaces</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Build inviting retail environments that attract customers. From boutiques to large retail stores, we create spaces designed for optimal customer experience and sales.</p>
+        </div>
+        <div class="card">
+          <h3 class="text-xl font-bold mb-3 text-primary">Restaurant Construction</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Specialized restaurant buildouts including commercial kitchen installation, dining areas, bar construction, and health department compliance for LA County.</p>
+        </div>
+        <div class="card">
+          <h3 class="text-xl font-bold mb-3 text-primary">Warehouse & Industrial</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Industrial construction services including warehouses, distribution centers, and light manufacturing facilities across the greater Los Angeles area.</p>
+        </div>
+      </div>
+
+      <div class="bg-dark-lighter rounded-2xl p-8 md:p-12 border border-primary/10">
+        <h3 class="text-2xl font-extrabold mb-6 text-center">Our Commercial Construction Advantage</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="flex items-start gap-3"><span class="text-primary text-xl">&#10003;</span><p class="text-text-muted text-sm">Dedicated project manager for every job</p></div>
+          <div class="flex items-start gap-3"><span class="text-primary text-xl">&#10003;</span><p class="text-text-muted text-sm">Budget transparency and cost control</p></div>
+          <div class="flex items-start gap-3"><span class="text-primary text-xl">&#10003;</span><p class="text-text-muted text-sm">ADA compliance and accessibility</p></div>
+          <div class="flex items-start gap-3"><span class="text-primary text-xl">&#10003;</span><p class="text-text-muted text-sm">Minimal disruption to your business operations</p></div>
+          <div class="flex items-start gap-3"><span class="text-primary text-xl">&#10003;</span><p class="text-text-muted text-sm">All permits and inspections handled</p></div>
+          <div class="flex items-start gap-3"><span class="text-primary text-xl">&#10003;</span><p class="text-text-muted text-sm">Post-construction support and warranty</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Build Your Business Space" subtitle="Get a free consultation and estimate for your commercial construction project in Los Angeles." />
+</BaseLayout>

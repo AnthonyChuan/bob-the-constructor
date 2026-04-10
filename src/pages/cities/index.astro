@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTA from '../../components/CTA.astro';
+import { cities } from '../../data/cities';
+
+const sortedCities = [...cities].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<BaseLayout
+  title="Cities We Serve | Bob The Constructor - Construction in Los Angeles, CA"
+  description="Bob The Constructor serves 80+ cities across the Los Angeles metro area. Find construction services in your city - residential, commercial, and remodeling."
+>
+  <Hero
+    title='Cities We <span class="gradient-text">Serve</span>'
+    subtitle="Bob The Constructor provides professional construction services across 80+ cities in the greater Los Angeles metropolitan area."
+  />
+
+  <section class="py-20">
+    <div class="container">
+      <div class="text-center mb-14">
+        <p class="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Service Areas</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">All Cities We Serve</h2>
+        <div class="industrial-line mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {sortedCities.map(city => (
+          <a href={`/cities/${city.slug}`} class="block p-4 rounded-lg bg-dark-lighter border border-primary/10 text-center hover:border-primary/30 hover:bg-surface transition text-sm font-medium text-text-muted hover:text-primary">
+            {city.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Need Construction in Your City?" subtitle="Contact us for a free estimate on your residential, commercial, or remodeling project anywhere in the LA metro area." />
+</BaseLayout>
