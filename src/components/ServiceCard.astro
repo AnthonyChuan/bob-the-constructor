@@ -1,22 +1,8 @@
 ---
-interface Props {
-  title: string;
-  description: string;
-  icon: string;
-  link: string;
-}
-
-const { title, description, icon, link } = Astro.props;
+interface Props { title: string; description: string; link: string; }
+const { title, description, link } = Astro.props;
 ---
-
-<a href={link} class="card group block text-center">
-  <div class="text-4xl mb-5">{icon}</div>
-  <h3 class="text-xl mb-3 group-hover:text-gold transition" style="font-family: var(--font-heading);">{title}</h3>
-  <p class="text-text-muted text-sm leading-relaxed mb-5">{description}</p>
-  <span class="inline-flex items-center gap-2 text-gold font-semibold text-xs uppercase tracking-widest">
-    Learn More
-    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-    </svg>
-  </span>
+<a href={link} class="block p-6 border border-gray-200 hover:border-gold transition group">
+  <h3 class="text-lg mb-2 group-hover:text-gold transition" style="font-family:var(--font-heading);">{title}</h3>
+  <p class="text-text-muted text-sm leading-relaxed">{description}</p>
 </a>

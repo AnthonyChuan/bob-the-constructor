@@ -1,60 +1,79 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
 import CTA from '../../components/CTA.astro';
 ---
-
 <BaseLayout
-  title="Construction Services | Bob The Constructor - Los Angeles, CA"
-  description="Explore our full range of construction services in Los Angeles: residential building, commercial construction, remodeling and renovation. Free estimates available."
+  title="Services | Bob The Constructor"
+  description="Construction services in Los Angeles: residential building, commercial construction, and home remodeling."
 >
-  <Hero
-    title='Our <span class="gold-text">Construction Services</span>'
-    subtitle="From custom homes to commercial buildings and complete renovations, Bob The Constructor delivers quality construction across the greater Los Angeles area."
-  />
+  <Hero title='What we <span class="text-gold">build</span>' subtitle="Residential, commercial, and remodeling services across the greater Los Angeles area." />
 
-  <section class="py-20">
+  <section class="py-24">
     <div class="container">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <ServiceCard title="Residential Construction" description="New home builds, room additions, ADUs, and custom residential projects. We handle everything from foundation to finish, creating homes that stand the test of time." icon="&#127968;" link="/services/residential" />
-        <ServiceCard title="Commercial Construction" description="Office buildouts, retail spaces, restaurants, warehouses, and tenant improvements. Professional project management for businesses across LA." icon="&#127970;" link="/services/commercial" />
-        <ServiceCard title="Remodeling & Renovation" description="Kitchen and bathroom remodels, whole-home renovations, and modernization projects. Transform your existing space into something you love." icon="&#128296;" link="/services/remodeling" />
+      <div class="space-y-20">
+        <!-- Residential -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <h2 class="text-3xl mb-4">Residential Construction</h2>
+            <p class="text-text-body leading-relaxed mb-4">Custom homes, room additions, ADU construction, and multi-family housing. We handle everything from foundation to finish — permits, engineering, framing, and final inspection.</p>
+            <p class="text-text-body leading-relaxed mb-6">Whether you're building a new home in Beverly Hills or adding an ADU in Pasadena, we bring the same attention to detail and code compliance to every residential project.</p>
+            <a href="/services/residential" class="btn btn-ghost">Learn more</a>
+          </div>
+          <div class="bg-cream p-8 lg:p-12">
+            <p class="text-sm text-text-muted mb-2">Includes</p>
+            <ul class="space-y-2 text-text-body text-sm">
+              <li>Custom home building</li>
+              <li>Room additions</li>
+              <li>ADU / granny flat construction</li>
+              <li>Multi-family housing</li>
+              <li>Structural engineering</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Commercial -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div class="bg-cream p-8 lg:p-12 lg:order-first">
+            <p class="text-sm text-text-muted mb-2">Includes</p>
+            <ul class="space-y-2 text-text-body text-sm">
+              <li>Office buildouts</li>
+              <li>Retail spaces</li>
+              <li>Restaurant construction</li>
+              <li>Warehouse & industrial</li>
+              <li>Tenant improvements</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-3xl mb-4">Commercial Construction</h2>
+            <p class="text-text-body leading-relaxed mb-4">Office buildouts, retail spaces, restaurants, and warehouses. We manage commercial projects from permitting through final occupancy, with dedicated project management and budget transparency.</p>
+            <p class="text-text-body leading-relaxed mb-6">Our commercial clients get a single point of contact, weekly progress reports, and strict adherence to timeline and budget commitments.</p>
+            <a href="/services/commercial" class="btn btn-ghost">Learn more</a>
+          </div>
+        </div>
+
+        <!-- Remodeling -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <h2 class="text-3xl mb-4">Remodeling & Renovation</h2>
+            <p class="text-text-body leading-relaxed mb-4">Kitchen remodels, bathroom renovations, whole-home updates, and garage conversions. We transform existing spaces while respecting your home's character and your daily routine.</p>
+            <p class="text-text-body leading-relaxed mb-6">Every remodel starts with a design consultation where we understand how you actually use the space — then we build around your life, not the other way around.</p>
+            <a href="/services/remodeling" class="btn btn-ghost">Learn more</a>
+          </div>
+          <div class="bg-cream p-8 lg:p-12">
+            <p class="text-sm text-text-muted mb-2">Includes</p>
+            <ul class="space-y-2 text-text-body text-sm">
+              <li>Kitchen remodeling</li>
+              <li>Bathroom renovation</li>
+              <li>Whole-home updates</li>
+              <li>Garage conversions</li>
+              <li>Room reconfiguration</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-cream py-20">
-    <div class="container">
-      <div class="text-center mb-14">
-        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Our Process</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">How We Work</h2>
-        <div class="gold-line mx-auto"></div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="card text-center relative">
-          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-dark font-extrabold text-lg mx-auto mb-4">1</div>
-          <h3 class="text-lg font-bold mb-2">Consultation</h3>
-          <p class="text-text-muted text-sm">Free on-site visit to understand your vision, assess the project scope, and discuss your budget.</p>
-        </div>
-        <div class="card text-center">
-          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-dark font-extrabold text-lg mx-auto mb-4">2</div>
-          <h3 class="text-lg font-bold mb-2">Planning & Design</h3>
-          <p class="text-text-muted text-sm">Detailed project plans, material selection, permits, and a transparent cost breakdown before we begin.</p>
-        </div>
-        <div class="card text-center">
-          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-dark font-extrabold text-lg mx-auto mb-4">3</div>
-          <h3 class="text-lg font-bold mb-2">Construction</h3>
-          <p class="text-text-muted text-sm">Expert execution with regular progress updates, quality checks, and adherence to California building codes.</p>
-        </div>
-        <div class="card text-center">
-          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-dark font-extrabold text-lg mx-auto mb-4">4</div>
-          <h3 class="text-lg font-bold mb-2">Completion</h3>
-          <p class="text-text-muted text-sm">Final walkthrough, quality inspection, and handover. We ensure every detail meets your expectations.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <CTA title="Get a Free Estimate Today" subtitle="Tell us about your project and we will provide a detailed, no-obligation quote within 24 hours." />
+  <CTA title="Tell us what you need" subtitle="Every project starts with a free consultation." />
 </BaseLayout>

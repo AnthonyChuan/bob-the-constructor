@@ -1,259 +1,65 @@
 @import "tailwindcss";
 
-/* ============================================
-   Bob The Constructor - Luxury Light Theme
-   Inspired by MHM Living, Kasper, Servigon
-   ============================================ */
-
 @theme {
-  /* Light backgrounds */
   --color-white: #ffffff;
-  --color-cream: #faf9f6;
-  --color-light: #f5f3ef;
-  --color-light-warm: #f0ece4;
-
-  /* Dark for text & contrast sections */
-  --color-dark: #1a1a1a;
-  --color-dark-soft: #2d2d2d;
-  --color-dark-lighter: #3a3a3a;
-  --color-charcoal: #4b4f58;
-
-  /* Gold accents */
-  --color-gold: #b89a3d;
-  --color-gold-light: #d4b960;
-  --color-gold-dark: #96791f;
-  --color-gold-muted: #c9ad5a;
-
-  /* Text */
-  --color-text: #1a1a1a;
-  --color-text-body: #4b4f58;
-  --color-text-muted: #7a7d85;
-  --color-text-light: #ffffff;
-
-  /* Fonts */
-  --font-heading: 'Playfair Display', 'Georgia', serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-cream: #f9f7f4;
+  --color-warm: #f3efe8;
+  --color-dark: #1c1c1c;
+  --color-dark-soft: #2a2a2a;
+  --color-charcoal: #555;
+  --color-gold: #b08d3e;
+  --color-gold-hover: #967428;
+  --color-text: #1c1c1c;
+  --color-text-body: #555;
+  --color-text-muted: #888;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 }
 
-/* ---- Base Styles ---- */
-
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-white);
+  background: var(--color-white);
   color: var(--color-text-body);
-  line-height: 1.7;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4 {
   font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.15;
   color: var(--color-dark);
+  text-wrap: balance;
 }
 
-a {
-  transition: color 0.2s ease;
-}
-
-::selection {
-  background-color: var(--color-gold);
-  color: white;
-}
-
-/* ---- Scrollbar ---- */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-cream);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-gold-muted);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold);
-}
-
-/* ---- Component Classes ---- */
+::selection { background: var(--color-gold); color: #fff; }
 
 @layer components {
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2.25rem;
-    background: var(--color-gold);
-    color: white;
-    font-family: var(--font-body);
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    font-size: 0.875rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    border-radius: 0;
-    transition: all 0.3s ease;
     text-decoration: none;
-    border: 2px solid var(--color-gold);
+    border-radius: 3px;
+    transition: all 0.25s ease;
     cursor: pointer;
   }
+  .btn-gold { background: var(--color-gold); color: #fff; border: 1px solid var(--color-gold); }
+  .btn-gold:hover { background: var(--color-gold-hover); border-color: var(--color-gold-hover); }
+  .btn-ghost { background: transparent; color: var(--color-dark); border: 1px solid #ccc; }
+  .btn-ghost:hover { border-color: var(--color-gold); color: var(--color-gold); }
+  .btn-white { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-white:hover { background: #fff; color: var(--color-dark); }
 
-  .btn-primary:hover {
-    background: var(--color-gold-dark);
-    border-color: var(--color-gold-dark);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(184, 154, 61, 0.3);
-  }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2.25rem;
-    border: 2px solid var(--color-gold);
-    color: var(--color-gold);
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 0.875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    border-radius: 0;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    background: transparent;
-    cursor: pointer;
-  }
-
-  .btn-outline:hover {
-    background: var(--color-gold);
-    color: white;
-    transform: translateY(-1px);
-  }
-
-  .btn-dark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2.25rem;
-    background: var(--color-dark);
-    color: white;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 0.875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    border-radius: 0;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    border: 2px solid var(--color-dark);
-    cursor: pointer;
-  }
-
-  .btn-dark:hover {
-    background: var(--color-dark-soft);
-    border-color: var(--color-dark-soft);
-  }
-
-  .section-light {
-    background-color: var(--color-white);
-  }
-
-  .section-cream {
-    background-color: var(--color-cream);
-  }
-
-  .section-dark {
-    background-color: var(--color-dark);
-    color: var(--color-text-light);
-  }
-
-  /* Force white text on ALL dark backgrounds */
-  .section-dark h1, .section-dark h2, .section-dark h3, .section-dark h4, .section-dark h5, .section-dark h6,
-  .bg-dark h1, .bg-dark h2, .bg-dark h3, .bg-dark h4, .bg-dark h5, .bg-dark h6 {
-    color: white !important;
-  }
-
-  .section-dark p, .section-dark span, .section-dark a, .section-dark li, .section-dark blockquote,
-  .bg-dark p, .bg-dark span, .bg-dark a, .bg-dark li, .bg-dark blockquote {
-    color: #d1d5db;
-  }
-
-  .section-dark .gold-text, .bg-dark .gold-text,
-  .section-dark .text-gold, .bg-dark .text-gold {
-    color: var(--color-gold) !important;
-  }
-
-  .section-dark .section-label, .bg-dark .section-label,
-  .section-dark .text-gold, .bg-dark .text-gold {
-    color: var(--color-gold) !important;
-  }
-
-  .section-dark .btn-primary, .bg-dark .btn-primary {
-    color: white !important;
-  }
-
-  .card {
-    background: white;
-    border: 1px solid #e8e5de;
-    padding: 2.5rem;
-    transition: all 0.3s ease;
-  }
-
-  .card:hover {
-    border-color: var(--color-gold-muted);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-    transform: translateY(-4px);
-  }
-
-  .gold-text {
-    color: var(--color-gold);
-  }
-
-  .container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .gold-line {
-    width: 60px;
-    height: 2px;
-    background: var(--color-gold);
-  }
-
-  .section-label {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-gold);
-  }
-}
-
-/* ---- Animations ---- */
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+  /* Dark sections */
+  .bg-dark h1, .bg-dark h2, .bg-dark h3, .bg-dark h4 { color: #fff !important; }
+  .bg-dark p, .bg-dark span, .bg-dark li, .bg-dark a:not(.btn-gold) { color: #aaa; }
+  .bg-dark .text-gold { color: var(--color-gold) !important; }
 }

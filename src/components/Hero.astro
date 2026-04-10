@@ -1,50 +1,18 @@
 ---
-interface Props {
-  title: string;
-  subtitle?: string;
-  ctaText?: string;
-  ctaLink?: string;
-  dark?: boolean;
-}
-
-const {
-  title,
-  subtitle,
-  ctaText = 'Get Free Quote',
-  ctaLink = '/contact',
-  dark = true,
-} = Astro.props;
+interface Props { title: string; subtitle?: string; ctaText?: string; ctaLink?: string; centered?: boolean; }
+const { title, subtitle, ctaText = 'Start Your Project', ctaLink = '/contact', centered = false } = Astro.props;
 ---
-
-<section class={`relative py-28 md:py-36 overflow-hidden ${dark ? 'bg-dark' : 'bg-cream'}`}>
-  {dark && <div class="absolute inset-0 bg-gradient-to-b from-dark/90 to-dark-soft/95 z-0"></div>}
-
-  <div class="container relative z-10">
-    <div class="max-w-3xl mx-auto text-center">
-      <!-- Gold line -->
-      <div class="gold-line mx-auto mb-8"></div>
-
-      <h1 class={`text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight ${dark ? 'text-white' : 'text-dark'}`} style="font-family: var(--font-heading);">
+<section class="bg-dark py-24 md:py-36">
+  <div class="container">
+    <div class={`max-w-2xl ${centered ? 'mx-auto text-center' : ''}`}>
+      <h1 class="text-4xl md:text-5xl lg:text-[3.5rem] text-white leading-[1.1] mb-6" style="font-family:var(--font-heading);">
         <Fragment set:html={title} />
       </h1>
-
-      {subtitle && (
-        <p class={`text-lg max-w-2xl mx-auto mb-10 leading-relaxed ${dark ? 'text-gray-400' : 'text-text-body'}`}>
-          {subtitle}
-        </p>
-      )}
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href={ctaLink} class="btn-primary">
-          {ctaText}
-        </a>
-        <a href="tel:90925157211" class={`btn-outline ${dark ? '!border-white/30 !text-white hover:!bg-white hover:!text-dark' : ''}`}>
-          Call Now
-        </a>
+      {subtitle && <p class="text-lg text-gray-400 leading-relaxed mb-8 max-w-xl">{subtitle}</p>}
+      <div class="flex flex-wrap gap-3">
+        <a href={ctaLink} class="btn btn-gold">{ctaText}</a>
+        <a href="tel:90925157211" class="btn btn-white">Call 909-251-57211</a>
       </div>
     </div>
   </div>
-
-  <!-- Bottom gold line -->
-  <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-gold/40 to-transparent z-10"></div>
 </section>

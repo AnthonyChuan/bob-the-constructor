@@ -1,73 +1,40 @@
 ---
-const popularCities = [
-  { name: 'Los Angeles', slug: 'los-angeles' },
-  { name: 'Santa Monica', slug: 'santa-monica' },
-  { name: 'Pasadena', slug: 'pasadena' },
-  { name: 'Beverly Hills', slug: 'beverly-hills' },
-  { name: 'Burbank', slug: 'burbank' },
-  { name: 'Glendale', slug: 'glendale' },
-  { name: 'Long Beach', slug: 'long-beach' },
-  { name: 'Torrance', slug: 'torrance' },
-  { name: 'Inglewood', slug: 'inglewood' },
-  { name: 'West Hollywood', slug: 'west-hollywood' },
-  { name: 'Culver City', slug: 'culver-city' },
-  { name: 'Malibu', slug: 'malibu' },
+const cities = [
+  {n:'Los Angeles',s:'los-angeles'},{n:'Santa Monica',s:'santa-monica'},{n:'Pasadena',s:'pasadena'},
+  {n:'Beverly Hills',s:'beverly-hills'},{n:'Burbank',s:'burbank'},{n:'Glendale',s:'glendale'},
+  {n:'Long Beach',s:'long-beach'},{n:'Torrance',s:'torrance'},{n:'Malibu',s:'malibu'},
 ];
-
-const currentYear = new Date().getFullYear();
+const yr = new Date().getFullYear();
 ---
-
-<footer class="bg-dark text-white">
-  <div class="container py-20">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-      <!-- Company Info -->
+<footer class="bg-dark text-gray-400 text-sm">
+  <div class="container py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
       <div>
-        <div class="flex items-center gap-3 mb-6">
-          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="64" height="64" rx="8" fill="#2d2d2d"/>
-            <path d="M32 14L14 28v22h14V36h8v14h14V28L32 14z" fill="#b89a3d"/>
-            <path d="M32 14L14 28h36L32 14z" fill="#d4b960"/>
-          </svg>
-          <span class="text-lg font-bold" style="font-family: var(--font-heading);">Bob The Constructor</span>
-        </div>
-        <p class="text-gray-400 text-sm leading-relaxed mb-6">
-          Professional construction services across the greater Los Angeles area. Quality craftsmanship, transparent pricing.
-        </p>
-        <div class="flex flex-col gap-3 text-sm">
-          <a href="tel:90925157211" class="text-gray-400 hover:text-gold transition">90925157211</a>
-          <a href="mailto:bobtheconstructor@gmail.com" class="text-gray-400 hover:text-gold transition">bobtheconstructor@gmail.com</a>
+        <p class="text-white font-semibold mb-3" style="font-family:var(--font-heading);">Bob The Constructor</p>
+        <p class="leading-relaxed mb-4">General construction, remodeling, and renovation services across the greater Los Angeles area.</p>
+        <p>90925157211</p>
+        <p>bobtheconstructor@gmail.com</p>
+      </div>
+      <div>
+        <p class="text-white text-xs uppercase tracking-wider mb-3">Services</p>
+        <div class="flex flex-col gap-2">
+          <a href="/services/residential" class="hover:text-white transition">Residential</a>
+          <a href="/services/commercial" class="hover:text-white transition">Commercial</a>
+          <a href="/services/remodeling" class="hover:text-white transition">Remodeling</a>
+          <a href="/about" class="hover:text-white transition">About</a>
+          <a href="/contact" class="hover:text-white transition">Contact</a>
         </div>
       </div>
-
-      <!-- Quick Links -->
       <div>
-        <h3 class="text-sm font-semibold uppercase tracking-widest mb-6 text-gold">Services</h3>
-        <ul class="space-y-3">
-          <li><a href="/services/residential" class="text-gray-400 hover:text-white transition text-sm">Residential Construction</a></li>
-          <li><a href="/services/commercial" class="text-gray-400 hover:text-white transition text-sm">Commercial Construction</a></li>
-          <li><a href="/services/remodeling" class="text-gray-400 hover:text-white transition text-sm">Remodeling & Renovation</a></li>
-          <li><a href="/about" class="text-gray-400 hover:text-white transition text-sm">About Us</a></li>
-          <li><a href="/contact" class="text-gray-400 hover:text-white transition text-sm">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- Cities -->
-      <div class="lg:col-span-2">
-        <h3 class="text-sm font-semibold uppercase tracking-widest mb-6 text-gold">Cities We Serve</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5">
-          {popularCities.map((city) => (
-            <a href={`/cities/${city.slug}`} class="text-gray-400 hover:text-white transition text-sm">{city.name}</a>
-          ))}
+        <p class="text-white text-xs uppercase tracking-wider mb-3">Service Areas</p>
+        <div class="flex flex-col gap-2">
+          {cities.map(c=><a href={`/cities/${c.s}`} class="hover:text-white transition">{c.n}</a>)}
+          <a href="/cities" class="text-gold hover:text-white transition mt-1">All cities &rarr;</a>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Bottom -->
   <div class="border-t border-white/10">
-    <div class="container py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-      <p>&copy; {currentYear} Bob The Constructor. All rights reserved.</p>
-      <p>Construction Services in Los Angeles, California</p>
-    </div>
+    <div class="container py-5 text-xs text-gray-600">&copy; {yr} Bob The Constructor</div>
   </div>
 </footer>

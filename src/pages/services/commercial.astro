@@ -3,55 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import CTA from '../../components/CTA.astro';
 ---
+<BaseLayout title="Commercial Construction | Bob The Constructor" description="Office, retail, restaurant, and industrial builds in Los Angeles.">
+  <Hero title='Commercial <span class="text-gold">Construction</span>' subtitle="Office, retail, restaurant, and industrial builds in Los Angeles." />
 
-<BaseLayout
-  title="Commercial Construction Services | Bob The Constructor - Los Angeles"
-  description="Professional commercial construction in Los Angeles. Office buildouts, retail spaces, restaurants, and warehouses. Expert project management by Bob The Constructor."
->
-  <Hero
-    title='Commercial <span class="gold-text">Construction Services</span>'
-    subtitle="Professional commercial construction for businesses across Los Angeles. From office buildouts to retail spaces, we deliver projects on time and on budget."
-  />
-
-  <section class="py-20">
+  <section class="py-24">
     <div class="container">
-      <div class="max-w-4xl mx-auto text-center mb-16">
-        <h2 class="text-3xl font-extrabold mb-6">Commercial Building Expertise in LA</h2>
-        <p class="text-text-muted text-lg leading-relaxed">Bob The Constructor brings professional project management and construction expertise to every commercial project. We understand that time is money in business, and we deliver quality results within your timeline and budget.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Office Buildouts</h3>
-          <p class="text-text-muted text-sm leading-relaxed">Create productive workspaces with custom office construction. Open floor plans, private offices, conference rooms, and modern amenities tailored to your business needs.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Retail Spaces</h3>
-          <p class="text-text-muted text-sm leading-relaxed">Build inviting retail environments that attract customers. From boutiques to large retail stores, we create spaces designed for optimal customer experience and sales.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Restaurant Construction</h3>
-          <p class="text-text-muted text-sm leading-relaxed">Specialized restaurant buildouts including commercial kitchen installation, dining areas, bar construction, and health department compliance for LA County.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Warehouse & Industrial</h3>
-          <p class="text-text-muted text-sm leading-relaxed">Industrial construction services including warehouses, distribution centers, and light manufacturing facilities across the greater Los Angeles area.</p>
-        </div>
-      </div>
-
-      <div class="bg-cream rounded-2xl p-8 md:p-12 border border-gray-200">
-        <h3 class="text-2xl font-extrabold mb-6 text-center">Our Commercial Construction Advantage</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="flex items-start gap-3"><span class="text-gold text-xl">&#10003;</span><p class="text-text-muted text-sm">Dedicated project manager for every job</p></div>
-          <div class="flex items-start gap-3"><span class="text-gold text-xl">&#10003;</span><p class="text-text-muted text-sm">Budget transparency and cost control</p></div>
-          <div class="flex items-start gap-3"><span class="text-gold text-xl">&#10003;</span><p class="text-text-muted text-sm">ADA compliance and accessibility</p></div>
-          <div class="flex items-start gap-3"><span class="text-gold text-xl">&#10003;</span><p class="text-text-muted text-sm">Minimal disruption to your business operations</p></div>
-          <div class="flex items-start gap-3"><span class="text-gold text-xl">&#10003;</span><p class="text-text-muted text-sm">All permits and inspections handled</p></div>
-          <div class="flex items-start gap-3"><span class="text-gold text-xl">&#10003;</span><p class="text-text-muted text-sm">Post-construction support and warranty</p></div>
-        </div>
+      <div class="max-w-2xl">
+        <p class="text-lg text-text-body leading-relaxed mb-6">Business construction that respects your timeline and budget. We handle office buildouts, retail spaces, restaurant construction, and warehouse development with dedicated project management from start to finish.</p>
+        <p class="text-text-body leading-relaxed mb-6">Every commercial client gets a single point of contact, weekly progress reports, and transparent cost tracking. We understand that downtime costs money, so we plan meticulously and execute efficiently. ADA compliance, fire safety, and local building codes are handled as a matter of course.</p>
+        <p class="text-text-body leading-relaxed">From downtown LA high-rises to neighborhood retail, we bring the same level of professionalism. Our commercial clients include restaurant owners, tech companies, and property developers across the metro area.</p>
       </div>
     </div>
   </section>
 
-  <CTA title="Build Your Business Space" subtitle="Get a free consultation and estimate for your commercial construction project in Los Angeles." />
+  <CTA title="Get a free estimate" subtitle="Tell us about your commercial project and we'll get back to you within 24 hours." />
 </BaseLayout>

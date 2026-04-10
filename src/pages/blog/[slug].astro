@@ -5,91 +5,43 @@ import { blogPosts } from '../../data/blog';
 import { cities } from '../../data/cities';
 
 export function getStaticPaths() {
-  return blogPosts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  return blogPosts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
 }
 
 const { post } = Astro.props;
-const cityData = cities.find(c => c.slug === post.citySlug);
-const relatedPosts = blogPosts.filter(p => p.citySlug === post.citySlug && p.slug !== post.slug);
+const related = blogPosts.filter(p => p.citySlug === post.citySlug && p.slug !== post.slug);
 ---
-
-<BaseLayout
-  title={`${post.title} | Bob The Constructor`}
-  description={post.excerpt}
-  cityName={post.cityName}
->
-  <!-- Article Hero -->
-  <section class="bg-dark py-24 md:py-32">
-    <div class="container">
-      <div class="max-w-3xl mx-auto text-center">
-        <div class="gold-line mx-auto mb-6"></div>
-        <div class="flex items-center justify-center gap-4 mb-6">
-          <span class="text-xs font-semibold uppercase tracking-widest text-gold">{post.category}</span>
-          <span class="text-gray-500">|</span>
-          <span class="text-xs text-gray-400">{post.date}</span>
-          <span class="text-gray-500">|</span>
-          <span class="text-xs text-gray-400">{post.readTime}</span>
-        </div>
-        <h1 class="text-3xl md:text-4xl lg:text-5xl text-white leading-tight" style="font-family: var(--font-heading);">
-          {post.title}
-        </h1>
-        <p class="text-gray-400 mt-6 text-lg max-w-2xl mx-auto">{post.excerpt}</p>
-      </div>
+<BaseLayout title={`${post.title} | Bob The Constructor`} description={post.excerpt} cityName={post.cityName}>
+  <section class="bg-dark py-20 md:py-28">
+    <div class="container max-w-3xl">
+      <p class="text-xs text-gray-500 mb-4">{post.category} &middot; {post.date} &middot; {post.readTime}</p>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl text-white leading-[1.1]" style="font-family:var(--font-heading);">{post.title}</h1>
     </div>
   </section>
 
-  <!-- Article Content -->
   <article class="py-20">
-    <div class="container">
-      <div class="max-w-3xl mx-auto">
-        {post.sections.map((section, i) => (
-          <div class={`${i > 0 ? 'mt-12' : ''}`}>
-            <h2 class="text-2xl md:text-3xl mb-4" style="font-family: var(--font-heading);">{section.heading}</h2>
-            <div class="gold-line mb-6"></div>
-            <p class="text-text-body text-lg leading-relaxed">{section.content}</p>
-          </div>
-        ))}
-      </div>
+    <div class="container max-w-3xl">
+      {post.sections.map((s, i) => (
+        <div class={i > 0 ? 'mt-10' : ''}>
+          <h2 class="text-2xl mb-3" style="font-family:var(--font-heading);">{s.heading}</h2>
+          <p class="text-text-body leading-relaxed">{s.content}</p>
+        </div>
+      ))}
     </div>
   </article>
 
-  <!-- Breadcrumb / Related -->
-  <section class="section-cream py-16">
-    <div class="container">
-      <div class="max-w-3xl mx-auto">
-        <!-- City link -->
-        {cityData && (
-          <div class="mb-10">
-            <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-3">Service Area</p>
-            <a href={`/cities/${cityData.slug}`} class="text-charcoal hover:text-gold transition font-semibold">
-              Construction Services in {cityData.name}, CA &rarr;
-            </a>
-          </div>
-        )}
-
-        <!-- Related posts -->
-        {relatedPosts.length > 0 && (
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-4">More Articles About {post.cityName}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {relatedPosts.map(rp => (
-                <a href={`/blog/${rp.slug}`} class="card group block !p-5">
-                  <span class="text-xs text-gold uppercase tracking-widest">{rp.category}</span>
-                  <h3 class="text-base mt-2 group-hover:text-gold transition" style="font-family: var(--font-heading);">{rp.title}</h3>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+  {related.length > 0 && (
+    <section class="bg-cream py-16">
+      <div class="container max-w-3xl">
+        <p class="text-sm text-text-muted mb-4">More about {post.cityName}</p>
+        <div class="flex flex-col gap-3">
+          {related.map(r => (
+            <a href={`/blog/${r.slug}`} class="text-charcoal hover:text-gold transition">{r.title}</a>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
-  <CTA
-    title={`Need Construction Help in ${post.cityName}?`}
-    subtitle={`Contact Bob The Constructor for a free estimate on your ${post.cityName} project.`}
-  />
+  <CTA title={`Need help in ${post.cityName}?`} subtitle="Free estimates for any project." />
 </BaseLayout>

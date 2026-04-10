@@ -3,57 +3,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import CTA from '../components/CTA.astro';
 ---
-
 <BaseLayout
-  title="About Us | Bob The Constructor - LA Construction Company"
-  description="Learn about Bob The Constructor, your trusted construction partner in Los Angeles. Expert team, quality craftsmanship, and dedication to every project."
+  title="About | Bob The Constructor"
+  description="Learn about Bob The Constructor — a construction company built on quality work and honest communication in Los Angeles."
 >
-  <Hero
-    title='About <span class="gold-text">Bob The Constructor</span>'
-    subtitle="Building trust and structures across Los Angeles since day one. We combine old-school craftsmanship with modern construction techniques."
-  />
+  <Hero title='About <span class="text-gold">our company</span>' subtitle="We started because we thought LA deserved a contractor you could actually trust." />
 
-  <section class="py-20">
-    <div class="container max-w-4xl mx-auto">
-      <div class="text-center mb-14">
-        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Our Story</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Built on a Foundation of Trust</h2>
-        <div class="gold-line mx-auto"></div>
-      </div>
-      <div class="text-text-muted space-y-6 text-center text-lg leading-relaxed">
-        <p>Bob The Constructor was founded with a simple mission: deliver exceptional construction services to homeowners and businesses across Los Angeles. We saw too many contractors cut corners, miss deadlines, and leave clients frustrated. We decided to change that.</p>
-        <p>Today, we serve over 80 cities in the greater LA metro area, bringing residential construction, commercial building, and expert remodeling services to every neighborhood. Our team of skilled professionals treats every project as if it were their own home.</p>
-        <p>From Beverly Hills custom homes to commercial buildouts in downtown Los Angeles, we bring the same dedication, quality materials, and transparent communication to every job site.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-cream py-20">
+  <section class="py-24">
     <div class="container">
-      <div class="text-center mb-14">
-        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Our Values</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">What Drives Us Every Day</h2>
-        <div class="gold-line mx-auto"></div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="card text-center"><div class="text-4xl mb-4">&#129309;</div><h3 class="text-xl font-bold mb-3">Integrity</h3><p class="text-text-muted text-sm">Honest pricing, transparent timelines, and clear communication. We do what we say.</p></div>
-        <div class="card text-center"><div class="text-4xl mb-4">&#11088;</div><h3 class="text-xl font-bold mb-3">Quality</h3><p class="text-text-muted text-sm">Premium materials, skilled craftsmanship, and attention to detail on every project.</p></div>
-        <div class="card text-center"><div class="text-4xl mb-4">&#129466;</div><h3 class="text-xl font-bold mb-3">Safety</h3><p class="text-text-muted text-sm">Strict adherence to California building codes and safety regulations on every site.</p></div>
-        <div class="card text-center"><div class="text-4xl mb-4">&#128522;</div><h3 class="text-xl font-bold mb-3">Satisfaction</h3><p class="text-text-muted text-sm">Your happiness is our success metric. We are not done until you are completely satisfied.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-20">
-    <div class="container">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-        <div><p class="text-4xl md:text-5xl font-extrabold gold-text mb-2">80+</p><p class="text-text-muted font-medium">Cities Served</p></div>
-        <div><p class="text-4xl md:text-5xl font-extrabold gold-text mb-2">500+</p><p class="text-text-muted font-medium">Projects Completed</p></div>
-        <div><p class="text-4xl md:text-5xl font-extrabold gold-text mb-2">98%</p><p class="text-text-muted font-medium">Client Satisfaction</p></div>
-        <div><p class="text-4xl md:text-5xl font-extrabold gold-text mb-2">24/7</p><p class="text-text-muted font-medium">Support Available</p></div>
+      <div class="max-w-2xl">
+        <p class="text-lg text-text-body leading-relaxed mb-6">Bob The Constructor grew out of a simple frustration: too many contractors in Los Angeles overpromise and underdeliver. We decided to do things differently.</p>
+        <p class="text-lg text-text-body leading-relaxed mb-6">We keep our process transparent. You get a detailed estimate before we start, regular updates while we work, and a final walkthrough where we don't leave until you're satisfied. No hidden fees, no corner-cutting, no excuses.</p>
+        <p class="text-lg text-text-body leading-relaxed mb-6">Our team works across 80+ cities in the greater LA area — from custom homes in Beverly Hills to commercial buildouts in downtown, kitchen remodels in Pasadena to ADU construction in Santa Monica. Every project gets the same level of care.</p>
+        <h3 class="text-2xl mt-12 mb-4">How we work</h3>
+        <p class="text-text-body leading-relaxed mb-4"><strong>Consultation.</strong> We visit your site, listen to what you want, and give you an honest assessment of scope, timeline, and cost.</p>
+        <p class="text-text-body leading-relaxed mb-4"><strong>Planning.</strong> Detailed plans, material selection, and permits handled before any work begins.</p>
+        <p class="text-text-body leading-relaxed mb-4"><strong>Construction.</strong> Our crew executes with regular progress updates and strict quality checks.</p>
+        <p class="text-text-body leading-relaxed"><strong>Handover.</strong> Final walkthrough, cleanup, and warranty. We're not done until you are.</p>
       </div>
     </div>
   </section>
 
-  <CTA title="Ready to Work With Us?" subtitle="Join hundreds of satisfied clients across Los Angeles. Contact us today for a free consultation and estimate." />
+  <CTA title="Ready to get started?" subtitle="Tell us about your project and we'll get back to you within 24 hours." />
 </BaseLayout>

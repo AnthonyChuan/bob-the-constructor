@@ -3,64 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import CTA from '../../components/CTA.astro';
 ---
+<BaseLayout title="Remodeling & Renovation | Bob The Constructor" description="Kitchen, bathroom, and whole-home remodels across Los Angeles.">
+  <Hero title='Remodeling <span class="text-gold">& Renovation</span>' subtitle="Kitchen, bathroom, and whole-home remodels across Los Angeles." />
 
-<BaseLayout
-  title="Remodeling & Renovation Services | Bob The Constructor - Los Angeles"
-  description="Expert home remodeling and renovation in Los Angeles. Kitchen remodels, bathroom upgrades, whole-home renovations. Transform your space with Bob The Constructor."
->
-  <Hero
-    title='Remodeling & <span class="gold-text">Renovation</span>'
-    subtitle="Transform your existing space into something extraordinary. Expert kitchen remodels, bathroom upgrades, and whole-home renovations across Los Angeles."
-  />
-
-  <section class="py-20">
+  <section class="py-24">
     <div class="container">
-      <div class="max-w-4xl mx-auto text-center mb-16">
-        <h2 class="text-3xl font-extrabold mb-6">Expert Remodeling in Los Angeles</h2>
-        <p class="text-text-muted text-lg leading-relaxed">Your home should evolve with you. Whether you want a modern kitchen, a spa-like bathroom, or a complete home transformation, Bob The Constructor brings creative solutions and expert craftsmanship to every remodeling project in the LA area.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Kitchen Remodeling</h3>
-          <p class="text-text-muted text-sm leading-relaxed">Complete kitchen transformations including cabinetry, countertops, flooring, lighting, and appliance installation. We create functional, beautiful kitchens that become the heart of your home.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Bathroom Renovation</h3>
-          <p class="text-text-muted text-sm leading-relaxed">From simple updates to full luxury bathroom remodels. Walk-in showers, soaking tubs, custom vanities, and modern fixtures that turn your bathroom into a personal retreat.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Whole-Home Renovation</h3>
-          <p class="text-text-muted text-sm leading-relaxed">Complete interior and exterior home transformations. We modernize older homes while preserving character, updating layouts, systems, and finishes throughout.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-xl font-bold mb-3 text-gold">Room Conversions</h3>
-          <p class="text-text-muted text-sm leading-relaxed">Convert garages to living spaces, create home offices, or transform underused areas into functional rooms. Maximize your square footage with smart conversion projects.</p>
-        </div>
-      </div>
-
-      <div class="bg-cream rounded-2xl p-8 md:p-12 border border-gray-200">
-        <h3 class="text-2xl font-extrabold mb-6 text-center">Popular Remodeling Projects</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <ul class="space-y-3 text-text-muted text-sm">
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Kitchen remodels</li>
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Bathroom upgrades</li>
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Flooring replacement</li>
-          </ul>
-          <ul class="space-y-3 text-text-muted text-sm">
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Garage conversions</li>
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Home office builds</li>
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Outdoor living spaces</li>
-          </ul>
-          <ul class="space-y-3 text-text-muted text-sm">
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Window replacement</li>
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Interior painting</li>
-            <li class="flex items-center gap-2"><span class="text-gold">&#9679;</span> Structural updates</li>
-          </ul>
-        </div>
+      <div class="max-w-2xl">
+        <p class="text-lg text-text-body leading-relaxed mb-6">We remodel homes to work better for the people living in them. Kitchens that are actually functional, bathrooms that feel like a retreat, and whole-home updates that bring older properties into the present.</p>
+        <p class="text-text-body leading-relaxed mb-6">Our process starts with a design consultation where we understand your priorities and budget. Then we present options, finalize materials, handle permits, and execute the work while keeping disruption to your daily life at a minimum. We protect your floors, clean up daily, and communicate progress every step of the way.</p>
+        <p class="text-text-body leading-relaxed">Popular projects include open-concept kitchen conversions, master bathroom overhauls, garage-to-living-space conversions, and whole-home modernization of mid-century LA homes.</p>
       </div>
     </div>
   </section>
 
-  <CTA title="Transform Your Space Today" subtitle="Get a free consultation and estimate for your remodeling project in Los Angeles." />
+  <CTA title="Get a free estimate" subtitle="Tell us about your remodeling project and we'll get back to you within 24 hours." />
 </BaseLayout>

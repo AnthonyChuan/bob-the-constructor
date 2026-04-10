@@ -8,119 +8,50 @@ import type { City } from '../../data/cities';
 import { blogPosts } from '../../data/blog';
 
 export function getStaticPaths() {
-  return cities.map((city) => ({
-    params: { city: city.slug },
-    props: { city },
-  }));
-}
-
-interface Props {
-  city: City;
+  return cities.map((city) => ({ params: { city: city.slug }, props: { city } }));
 }
 
 const { city } = Astro.props;
-const nearbyCityData = cities.filter((c) => city.nearbyCities.includes(c.slug));
-const cityBlogPosts = blogPosts.filter((p) => p.citySlug === city.slug);
+const nearby = cities.filter((c) => city.nearbyCities.includes(c.slug));
+const posts = blogPosts.filter((p) => p.citySlug === city.slug);
 ---
-
 <BaseLayout
-  title={`${city.name} Construction Services | Bob The Constructor`}
-  description={`Professional construction services in ${city.name}, CA. Residential building, commercial construction, and remodeling. Call Bob The Constructor for a free estimate.`}
+  title={`${city.name} Construction | Bob The Constructor`}
+  description={`Construction services in ${city.name}, CA. Residential, commercial, and remodeling. Free estimates.`}
   cityName={city.name}
 >
   <Hero
-    title={`Construction Services in <span class="gold-text">${city.name}, CA</span>`}
-    subtitle={`Professional residential, commercial, and remodeling construction services serving ${city.name} and surrounding communities in ${city.county}.`}
-    ctaText="Get Free Quote"
-    ctaLink="/contact"
+    title={`Construction in <span class="text-gold">${city.name}</span>`}
+    subtitle={`Residential, commercial, and remodeling services for ${city.name} and surrounding areas.`}
   />
 
-  <!-- City Description -->
-  <section class="py-20">
+  <section class="py-24">
     <div class="container">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-          <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Local Expertise</p>
-          <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Construction Experts in {city.name}</h2>
-          <div class="gold-line mx-auto mb-8"></div>
-          <p class="text-text-muted text-lg leading-relaxed">{city.description}</p>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-16">
+        <div class="lg:col-span-3">
+          <h2 class="text-3xl mb-4">Building in {city.name}</h2>
+          <p class="text-text-body leading-relaxed mb-6">{city.description}</p>
+          <p class="text-text-body leading-relaxed mb-8">Bob The Constructor provides full-service construction in {city.name}. We understand the local building codes, permit requirements, and architectural styles that make this community unique. Contact us for a free estimate on your project.</p>
+          <a href="/contact" class="btn btn-gold">Get a free estimate</a>
         </div>
-        <p class="text-text-muted text-center leading-relaxed">Bob The Constructor provides full-service construction to {city.name} residents and businesses. Whether you need a custom home built, an office renovated, or a kitchen remodeled, our experienced team delivers quality results that exceed expectations. We understand the local building codes, permit requirements, and architectural styles that make {city.name} unique.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services in This City -->
-  <section class="section-cream py-20">
-    <div class="container">
-      <div class="text-center mb-14">
-        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Our Services</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">What We Build in {city.name}</h2>
-        <div class="gold-line mx-auto"></div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <ServiceCard title="Residential Construction" description={`Custom homes, room additions, and ADU construction in ${city.name}. We build quality residences that stand the test of time.`} icon="&#127968;" link="/services/residential" />
-        <ServiceCard title="Commercial Construction" description={`Office buildouts, retail spaces, and restaurant construction in ${city.name}. Professional project management for your business.`} icon="&#127970;" link="/services/commercial" />
-        <ServiceCard title="Remodeling" description={`Kitchen remodels, bathroom upgrades, and whole-home renovations in ${city.name}. Transform your space into something extraordinary.`} icon="&#128296;" link="/services/remodeling" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Choose Us for This City -->
-  <section class="py-20">
-    <div class="container">
-      <div class="text-center mb-14">
-        <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Why Us</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Why Choose Bob The Constructor in {city.name}</h2>
-        <div class="gold-line mx-auto"></div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="card text-center">
-          <div class="text-4xl mb-4">&#128205;</div>
-          <h3 class="text-lg font-bold mb-2">Local Knowledge</h3>
-          <p class="text-text-muted text-sm">We know {city.name}'s building codes, permit processes, and architectural character inside and out.</p>
-        </div>
-        <div class="card text-center">
-          <div class="text-4xl mb-4">&#128176;</div>
-          <h3 class="text-lg font-bold mb-2">Free Estimates</h3>
-          <p class="text-text-muted text-sm">Get a detailed, no-obligation quote for your {city.name} construction project.</p>
-        </div>
-        <div class="card text-center">
-          <div class="text-4xl mb-4">&#11088;</div>
-          <h3 class="text-lg font-bold mb-2">Quality Work</h3>
-          <p class="text-text-muted text-sm">Premium materials and expert craftsmanship on every {city.name} project we undertake.</p>
-        </div>
-        <div class="card text-center">
-          <div class="text-4xl mb-4">&#9201;</div>
-          <h3 class="text-lg font-bold mb-2">On-Time Delivery</h3>
-          <p class="text-text-muted text-sm">We respect your schedule and deliver {city.name} projects on time, every time.</p>
+        <div class="lg:col-span-2 flex flex-col gap-4">
+          <ServiceCard title="Residential" description={`Homes, additions, and ADUs in ${city.name}.`} link="/services/residential" />
+          <ServiceCard title="Commercial" description={`Office and retail construction in ${city.name}.`} link="/services/commercial" />
+          <ServiceCard title="Remodeling" description={`Kitchen, bath, and whole-home remodels in ${city.name}.`} link="/services/remodeling" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Blog Posts for This City -->
-  {cityBlogPosts.length > 0 && (
-    <section class="py-20">
+  {posts.length > 0 && (
+    <section class="bg-cream py-20">
       <div class="container">
-        <div class="text-center mb-14">
-          <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Resources</p>
-          <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Construction Guides for {city.name}</h2>
-          <div class="gold-line mx-auto"></div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {cityBlogPosts.map(post => (
-            <a href={`/blog/${post.slug}`} class="card group block !p-0 overflow-hidden">
-              <div class="bg-cream p-5 border-b border-gray-100">
-                <span class="text-xs font-semibold uppercase tracking-widest text-gold">{post.category}</span>
-              </div>
-              <div class="p-5">
-                <h3 class="text-base mb-2 group-hover:text-gold transition" style="font-family: var(--font-heading);">{post.title}</h3>
-                <p class="text-text-muted text-sm leading-relaxed">{post.excerpt}</p>
-                <div class="flex items-center justify-between text-xs text-text-muted mt-3">
-                  <span>{post.readTime}</span>
-                </div>
-              </div>
+        <h2 class="text-2xl mb-8">Guides for {city.name}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {posts.map(post => (
+            <a href={`/blog/${post.slug}`} class="block p-5 bg-white border border-gray-200 hover:border-gold transition group">
+              <span class="text-xs text-text-muted">{post.category}</span>
+              <h3 class="text-base mt-1 group-hover:text-gold transition" style="font-family:var(--font-heading);">{post.title}</h3>
             </a>
           ))}
         </div>
@@ -128,30 +59,16 @@ const cityBlogPosts = blogPosts.filter((p) => p.citySlug === city.slug);
     </section>
   )}
 
-  <!-- Nearby Cities -->
-  {nearbyCityData.length > 0 && (
-    <section class="section-cream py-20">
+  {nearby.length > 0 && (
+    <section class="py-16">
       <div class="container">
-        <div class="text-center mb-14">
-          <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Nearby Areas</p>
-          <h2 class="text-3xl md:text-4xl font-extrabold mb-4">We Also Serve These Nearby Cities</h2>
-          <div class="gold-line mx-auto"></div>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {nearbyCityData.map((nearby) => (
-            <a href={`/cities/${nearby.slug}`} class="block p-4 rounded-lg bg-cream border border-gray-200 text-center hover:border-gold/30 hover:bg-light-warm transition text-sm font-medium text-text-muted hover:text-gold">
-              {nearby.name}, CA
-            </a>
-          ))}
+        <p class="text-sm text-text-muted mb-4">Nearby areas we serve</p>
+        <div class="flex flex-wrap gap-x-5 gap-y-1">
+          {nearby.map(c => <a href={`/cities/${c.slug}`} class="text-sm text-charcoal hover:text-gold transition">{c.name}</a>)}
         </div>
       </div>
     </section>
   )}
 
-  <CTA
-    title={`Start Your ${city.name} Project Today`}
-    subtitle={`Ready to build in ${city.name}? Contact Bob The Constructor for a free estimate on your residential, commercial, or remodeling project.`}
-    buttonText="Get Free Quote"
-    buttonLink="/contact"
-  />
+  <CTA title={`Start your ${city.name} project`} subtitle="Free estimates, honest pricing." />
 </BaseLayout>
