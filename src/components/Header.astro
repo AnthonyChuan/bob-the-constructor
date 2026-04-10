@@ -38,6 +38,7 @@ const currentPath = Astro.url.pathname;
       </div>
 
       <a href="/cities" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath.startsWith('/cities') ? 'text-gold' : 'text-charcoal'}`}>Cities</a>
+      <a href="/blog" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath.startsWith('/blog') ? 'text-gold' : 'text-charcoal'}`}>Blog</a>
       <a href="/about" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath === '/about' ? 'text-gold' : 'text-charcoal'}`}>About</a>
       <a href="/contact" class={`text-xs font-semibold uppercase tracking-widest transition hover:text-gold ${currentPath === '/contact' ? 'text-gold' : 'text-charcoal'}`}>Contact</a>
     </nav>
@@ -64,6 +65,7 @@ const currentPath = Astro.url.pathname;
       <a href="/services/commercial" class="px-4 py-2.5 text-sm text-text-muted hover:text-gold transition pl-8">Commercial</a>
       <a href="/services/remodeling" class="px-4 py-2.5 text-sm text-text-muted hover:text-gold transition pl-8">Remodeling</a>
       <a href="/cities" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">Cities</a>
+      <a href="/blog" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">Blog</a>
       <a href="/about" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">About</a>
       <a href="/contact" class="px-4 py-3 text-sm font-semibold uppercase tracking-widest text-charcoal hover:text-gold transition">Contact</a>
       <div class="pt-4 mt-2 border-t border-gray-100">

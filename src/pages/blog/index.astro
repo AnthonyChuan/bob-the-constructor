@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import { blogPosts } from '../../data/blog';
+
+const sortedPosts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+const categories = [...new Set(blogPosts.map(p => p.category))];
+---
+
+<BaseLayout
+  title="Construction Blog | Bob The Constructor - Tips & Guides for LA"
+  description="Expert construction tips, remodeling guides, and permit advice for Los Angeles homeowners. Read our blog for insights on building in 85+ LA cities."
+>
+  <Hero
+    title='Construction <span class="gold-text">Blog</span>'
+    subtitle="Expert guides, tips, and insights for homeowners and developers across the Los Angeles metro area."
+  />
+
+  <section class="py-20">
+    <div class="container">
+      <!-- Category filters -->
+      <div class="flex flex-wrap gap-3 mb-12 justify-center">
+        {categories.map(cat => (
+          <span class="px-4 py-2 text-xs font-semibold uppercase tracking-widest border border-gray-200 text-charcoal hover:border-gold hover:text-gold transition cursor-default">
+            {cat}
+          </span>
+        ))}
+      </div>
+
+      <!-- Posts grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sortedPosts.slice(0, 30).map(post => (
+          <a href={`/blog/${post.slug}`} class="card group block !p-0 overflow-hidden">
+            <div class="bg-cream p-6 border-b border-gray-100">
+              <span class="text-xs font-semibold uppercase tracking-widest text-gold">{post.category}</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg mb-3 group-hover:text-gold transition" style="font-family: var(--font-heading);">{post.title}</h3>
+              <p class="text-text-muted text-sm leading-relaxed mb-4">{post.excerpt}</p>
+              <div class="flex items-center justify-between text-xs text-text-muted">
+                <span>{post.date}</span>
+                <span>{post.readTime}</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {sortedPosts.length > 30 && (
+        <div class="text-center mt-12">
+          <p class="text-text-muted mb-4">Showing 30 of {sortedPosts.length} articles. Browse by city for more.</p>
+          <a href="/cities" class="btn-outline">Browse by City</a>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

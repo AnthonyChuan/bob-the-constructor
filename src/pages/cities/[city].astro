@@ -5,6 +5,7 @@ import ServiceCard from '../../components/ServiceCard.astro';
 import CTA from '../../components/CTA.astro';
 import { cities } from '../../data/cities';
 import type { City } from '../../data/cities';
+import { blogPosts } from '../../data/blog';
 
 export function getStaticPaths() {
   return cities.map((city) => ({
@@ -19,6 +20,7 @@ interface Props {
 
 const { city } = Astro.props;
 const nearbyCityData = cities.filter((c) => city.nearbyCities.includes(c.slug));
+const cityBlogPosts = blogPosts.filter((p) => p.citySlug === city.slug);
 ---
 
 <BaseLayout
@@ -96,6 +98,35 @@ const nearbyCityData = cities.filter((c) => city.nearbyCities.includes(c.slug));
       </div>
     </div>
   </section>
+
+  <!-- Blog Posts for This City -->
+  {cityBlogPosts.length > 0 && (
+    <section class="py-20">
+      <div class="container">
+        <div class="text-center mb-14">
+          <p class="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Resources</p>
+          <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Construction Guides for {city.name}</h2>
+          <div class="gold-line mx-auto"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {cityBlogPosts.map(post => (
+            <a href={`/blog/${post.slug}`} class="card group block !p-0 overflow-hidden">
+              <div class="bg-cream p-5 border-b border-gray-100">
+                <span class="text-xs font-semibold uppercase tracking-widest text-gold">{post.category}</span>
+              </div>
+              <div class="p-5">
+                <h3 class="text-base mb-2 group-hover:text-gold transition" style="font-family: var(--font-heading);">{post.title}</h3>
+                <p class="text-text-muted text-sm leading-relaxed">{post.excerpt}</p>
+                <div class="flex items-center justify-between text-xs text-text-muted mt-3">
+                  <span>{post.readTime}</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Nearby Cities -->
   {nearbyCityData.length > 0 && (
